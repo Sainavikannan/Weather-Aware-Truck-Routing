@@ -19,7 +19,7 @@ import Sidebar from "../components/Sidebar";
 
 import "./UserManagement.css";
 
-const API_URL = "http://10.89.96.20:8000/api";
+const API_URL = "https://weather-truck-routing-backend.onrender.com/api";
 
 function UserManagement() {
   const [users, setUsers] = useState([]);
@@ -581,3 +581,4 @@ function UserManagement() {
 }
 
 export default UserManagement;
+

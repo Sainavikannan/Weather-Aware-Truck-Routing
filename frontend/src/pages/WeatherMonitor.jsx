@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 
 import {
@@ -11,7 +11,7 @@ import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import "./WeatherMonitor.css";
 
-const API_URL = "http://10.89.96.20:8000/api/routes/";
+const API_URL = "https://weather-truck-routing-backend.onrender.com/api/routes/";
 
 const RISK_ORDER = {
   Low: 0,
@@ -765,3 +765,4 @@ function WeatherMonitor() {
 }
 
 export default WeatherMonitor;
+

@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import axios from "axios";
 
@@ -18,7 +18,7 @@ import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import "./Settings.css";
 
-const API_URL = "http://10.89.96.20:8000/api/settings/";
+const API_URL = "https://weather-truck-routing-backend.onrender.com/api/settings/";
 
 const defaultSettings = {
   name: "Admin",
@@ -449,3 +449,4 @@ function Settings() {
 }
 
 export default Settings;
+
