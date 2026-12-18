@@ -19,7 +19,7 @@ def get_weather_for_checkpoint(latitude, longitude, arrival_time):
     params = {
         "latitude": latitude,
         "longitude": longitude,
-        "hourly": "wind_speed_10m,rain,snowfall,weather_code",
+        "hourly": "temperature_2m,wind_speed_10m,rain,snowfall,weather_code",
         "wind_speed_unit": "mph",
         "precipitation_unit": "inch",
         "timezone": "UTC",
@@ -72,6 +72,14 @@ def get_weather_for_checkpoint(latitude, longitude, arrival_time):
         key=lambda i: abs(forecast_times[i] - target_hour)
     )
 
+    temperature_values = hourly.get("temperature_2m", [])
+
+    temperature = (
+        temperature_values[closest_index]
+        if len(temperature_values) > closest_index
+        else None
+    )
+
     wind = hourly["wind_speed_10m"][closest_index]
     rain = hourly["rain"][closest_index]
     snow_cm = hourly["snowfall"][closest_index]
@@ -84,6 +92,7 @@ def get_weather_for_checkpoint(latitude, longitude, arrival_time):
 
     return {
         "forecast_time": times[closest_index],
+        "temperature_c": temperature,
         "wind_mph": wind,
         "rain_inches_per_hour": rain,
         "snow_inches_per_hour": snow_inches,
