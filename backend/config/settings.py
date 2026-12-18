@@ -5,7 +5,6 @@ from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
 
 
-# Build paths inside the project.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -17,11 +16,10 @@ if not SECRET_KEY:
         "DJANGO_SECRET_KEY environment variable is not set."
     )
 
-# Development configuration
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "10.12.66.76",
+    "10.89.96.20",
     "localhost",
     "127.0.0.1",
 ]
@@ -127,8 +125,5 @@ MAILERS = {
 }
 
 
-# CORS configuration for React frontend
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+# CORS configuration
+CORS_ALLOW_ALL_ORIGINS = True
