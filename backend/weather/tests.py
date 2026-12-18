@@ -18,6 +18,7 @@ class WeatherServiceTests(SimpleTestCase):
                     "2026-12-18T07:00",
                     "2026-12-18T08:00"
                 ],
+                "temperature_2m": [27.9, 28.5],
                 "wind_speed_10m": [10.5, 12.0],
                 "rain": [0.05, 0.10],
                 "snowfall": [0, 0],
@@ -34,10 +35,43 @@ class WeatherServiceTests(SimpleTestCase):
             arrival_time="2026-12-18T12:30:00+05:30"
         )
 
+        self.assertEqual(result["temperature_c"], 27.9)
         self.assertEqual(result["wind_mph"], 10.5)
         self.assertEqual(result["rain_inches_per_hour"], 0.05)
         self.assertEqual(result["snow_inches_per_hour"], 0)
         self.assertEqual(result["weather_code"], 1)
+
+    @patch("weather.services.requests.get")
+    def test_temperature_is_requested_and_returned(self, mock_get):
+        mock_response = Mock()
+
+        mock_response.json.return_value = {
+            "hourly": {
+                "time": [
+                    "2026-12-18T07:00",
+                    "2026-12-18T08:00"
+                ],
+                "temperature_2m": [27.9, 29.2],
+                "wind_speed_10m": [10.5, 12.0],
+                "rain": [0.05, 0.10],
+                "snowfall": [0, 0],
+                "weather_code": [1, 2]
+            }
+        }
+
+        mock_response.raise_for_status.return_value = None
+        mock_get.return_value = mock_response
+
+        result = get_weather_for_checkpoint(
+            latitude=11.0,
+            longitude=77.0,
+            arrival_time="2026-12-18T14:00:00+05:30"
+        )
+
+        requested_hourly = mock_get.call_args.kwargs["params"]["hourly"]
+
+        self.assertIn("temperature_2m", requested_hourly)
+        self.assertEqual(result["temperature_c"], 29.2)
 
     @patch("weather.services.time.sleep")
     @patch("weather.services.requests.get")
