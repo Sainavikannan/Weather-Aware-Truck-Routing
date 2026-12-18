@@ -1,0 +1,31 @@
+
+.risk-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.risk-indicator.pending {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.risk-indicator.low {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.risk-indicator.medium {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.risk-indicator.high {
+  background: #fee2e2;
+  color: #dc2626;
+}
