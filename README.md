@@ -384,6 +384,34 @@ This project is developed collaboratively with separate frontend and backend res
 | Weather      | Open-Meteo                         |
 | Repository   | GitHub                             |
 
+
+## 📸 Project Screenshots
+
+### 1. Dashboard
+<img src="screenshots/Dashboard%20page.png" width="80%">
+
+### 2. Route Planning
+<img src="screenshots/Route%20Planning%20page.png" width="80%">
+
+### 3. Route Search Results
+<img src="screenshots/Route%20Search%20Results.png" width="80%">
+
+### 4. Weather Monitoring
+<img src="screenshots/Weather%20Monitoring%20page.png" width="80%">
+
+### 5. Risk Analysis
+<img src="screenshots/Risk%20Analysis.png" width="80%">
+
+### 6. Route Map
+<img src="screenshots/Route%20Map.png" width="80%">
+
+### 7. Settings
+<img src="screenshots/Settings%20page.png" width="80%">
+
+### 8. Backend API Response
+<img src="screenshots/Backend%20API%20response.png" width="80%">
+
+
 ## 📜 License
 
 This project is developed for educational and academic purposes.
