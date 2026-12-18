@@ -1,50 +1,56 @@
-\# WEATHER-AWARE TRUCK ROUTING SYSTEM
+# WEATHER-AWARE TRUCK ROUTING SYSTEM
 
-\## Backend API Documentation
-
-
-
-\*\*Project Name:\*\* Weather-Aware Truck Routing System  
-
-\*\*Module:\*\* Backend Development  
-
-\*\*Backend Developer:\*\* Person 2  
-
-\*\*Framework:\*\* Django  
-
-\*\*Programming Language:\*\* Python  
-
-\*\*API Type:\*\* REST-style JSON API  
-
-\*\*Status:\*\* Core Backend Implemented and Tested
+## Backend API Documentation
 
 
 
-\---
+**Project Module:** Person 2 – Backend Development  
+
+**Backend Framework:** Django  
+
+**Programming Language:** Python  
+
+**Project Status:** Backend and Frontend Integration Completed
 
 
 
-\# 1. PROJECT INTRODUCTION
+---
 
 
 
-Weather-Aware Truck Routing System is an intelligent transportation application designed to identify safer and more reliable routes for trucks by analyzing weather conditions along different routes.
+# 1. PROJECT INTRODUCTION
 
 
 
-Traditional navigation systems mainly focus on distance and travel duration. However, heavy trucks may face risks due to heavy rainfall, strong winds, poor visibility, and other environmental conditions.
+The Weather-Aware Truck Routing System is a smart transportation application that analyzes weather conditions along alternative truck routes.
 
 
 
-This system analyzes weather conditions at multiple checkpoints along alternative routes and calculates the associated risk levels.
+The backend generates alternative routes, identifies checkpoints along each route, retrieves weather forecasts, calculates transportation risk, and recommends a suitable route.
 
 
 
-Based on the analysis, the backend recommends a suitable route for the truck journey.
+The system considers:
+
+- Origin and destination.
+
+- Departure date and time.
+
+- Truck load weight.
+
+- Weather conditions at multiple checkpoints.
+
+- Weather-related transportation risks.
+
+- Alternative route distance and duration.
 
 
 
-\# 2. PROJECT OBJECTIVES
+The React frontend communicates with the Django backend API and displays route information, weather conditions, risk levels, and recommended routes.
+
+
+
+# 2. PROJECT OBJECTIVES
 
 
 
@@ -52,25 +58,29 @@ The main objectives are:
 
 
 
-1\. Generate multiple route alternatives between two locations.
+1. Generate alternative routes between two locations.
 
-2\. Identify important checkpoints along each route.
+2. Identify checkpoints along each route.
 
-3\. Retrieve weather information for every checkpoint.
+3. Retrieve weather information for individual checkpoints.
 
-4\. Calculate weather-related transportation risks.
+4. Calculate weather-related transportation risks.
 
-5\. Consider truck load weight during risk analysis.
+5. Consider truck load weight during risk analysis.
 
-6\. Compare alternative routes.
+6. Compare alternative routes.
 
-7\. Recommend a safer suitable route.
+7. Recommend a suitable safer route.
 
-8\. Provide structured information to the frontend.
+8. Provide structured information to the frontend.
+
+9. Display route geometry on an interactive map.
+
+10. Display temperature, rainfall, wind speed, and weather conditions.
 
 
 
-\# 3. TECHNOLOGIES AND TOOLS
+# 3. TECHNOLOGIES AND TOOLS
 
 
 
@@ -80,13 +90,23 @@ The main objectives are:
 
 | Python | Backend programming |
 
-| Django | Backend web framework |
+| Django 6.1.4 | Backend web framework |
 
-| OSRM API | Route generation |
+| Django REST Framework | REST API development |
 
-| Open-Meteo API | Weather information |
+| Django CORS Headers | Frontend-backend communication |
 
-| SQLite | Database |
+| OSRM API | Alternative route generation |
+
+| Nominatim API | Location name to coordinate conversion |
+
+| Open-Meteo API | Weather forecast information |
+
+| SQLite | Configured database |
+
+| React | Frontend development |
+
+| Leaflet | Interactive map |
 
 | Postman | API testing |
 
@@ -98,7 +118,7 @@ The main objectives are:
 
 
 
-\# 4. SYSTEM ARCHITECTURE
+# 4. SYSTEM ARCHITECTURE
 
 
 
@@ -106,59 +126,107 @@ The system follows this processing architecture:
 
 
 
-User Input  
-
-↓  
-
-Django Backend API  
-
-↓  
-
-OSRM Routing Service  
-
-↓  
-
-Alternative Route Generation  
-
-↓  
-
-Checkpoint Generation  
-
-↓  
-
-Open-Meteo Weather Service  
-
-↓  
-
-Weather Data Collection  
-
-↓  
-
-Risk Calculation Engine  
-
-↓  
-
-Route Recommendation Engine  
-
-↓  
-
-JSON Response  
-
-↓  
-
-Frontend Map and Dashboard
+User Input
 
 
 
-\# 5. BACKEND MODULES
+↓
 
 
 
-\## 5.1 Configuration Module
+React Frontend
 
 
 
-\*\*Folder:\*\* `config/`
+↓
+
+
+
+Django REST API
+
+
+
+↓
+
+
+
+Location Geocoding – Nominatim
+
+
+
+↓
+
+
+
+Alternative Route Generation – OSRM
+
+
+
+↓
+
+
+
+Checkpoint Generation
+
+
+
+↓
+
+
+
+Weather Forecast Retrieval – Open-Meteo
+
+
+
+↓
+
+
+
+Weather Data Collection
+
+
+
+↓
+
+
+
+Risk Calculation Engine
+
+
+
+↓
+
+
+
+Route Recommendation Engine
+
+
+
+↓
+
+
+
+JSON API Response
+
+
+
+↓
+
+
+
+React Dashboard and Leaflet Map
+
+
+
+# 5. BACKEND MODULES
+
+
+
+## 5.1 Configuration Module
+
+
+
+**Folder:** `config/`
 
 
 
@@ -166,15 +234,17 @@ Responsibilities:
 
 
 
-\- Configure the Django application.
+- Configure the Django application.
 
-\- Manage application settings.
+- Manage application settings.
 
-\- Configure URL routing.
+- Configure URL routing.
 
-\- Configure ASGI and WSGI entry points.
+- Configure middleware.
 
-\- Manage installed applications and middleware.
+- Configure CORS settings.
+
+- Manage WSGI and ASGI entry points.
 
 
 
@@ -182,21 +252,21 @@ Important files:
 
 
 
-\- settings.py
+- `settings.py`
 
-\- urls.py
+- `urls.py`
 
-\- asgi.py
+- `asgi.py`
 
-\- wsgi.py
-
-
-
-\## 5.2 Routing Module
+- `wsgi.py`
 
 
 
-\*\*Folder:\*\* `routing/`
+## 5.2 Routing Module
+
+
+
+**Folder:** `routing/`
 
 
 
@@ -204,17 +274,21 @@ Responsibilities:
 
 
 
-\- Accept origin and destination.
+- Accept origin and destination.
 
-\- Request alternative routes from OSRM.
+- Convert location names into geographic coordinates.
 
-\- Process route information.
+- Retrieve alternative routes using OSRM.
 
-\- Generate checkpoints along route geometry.
+- Process route information.
 
-\- Calculate checkpoint arrival times.
+- Extract route geometry.
 
-\- Analyze weather conditions along routes.
+- Generate checkpoints along route geometry.
+
+- Calculate estimated checkpoint arrival times.
+
+- Coordinate weather analysis for each route.
 
 
 
@@ -222,25 +296,29 @@ Important files:
 
 
 
-\- services.py
+- `services.py`
 
-\- checkpoints.py
+- `checkpoints.py`
 
-\- analysis.py
+- `analysis.py`
 
-\- views.py
+- `views.py`
 
-\- urls.py
+- `urls.py`
 
-\- tests.py
-
-
-
-\## 5.3 Weather Module
+- `tests.py`
 
 
 
-\*\*Folder:\*\* `weather/`
+The location lookup service includes retry handling and caching to reduce repeated geocoding requests.
+
+
+
+## 5.3 Weather Module
+
+
+
+**Folder:** `weather/`
 
 
 
@@ -248,17 +326,47 @@ Responsibilities:
 
 
 
-\- Retrieve weather information from Open-Meteo.
+- Retrieve weather forecasts from Open-Meteo.
 
-\- Use checkpoint latitude and longitude.
+- Use checkpoint latitude and longitude.
 
-\- Retrieve forecast information for estimated arrival times.
+- Retrieve forecast information for estimated arrival times.
 
-\- Handle API errors.
+- Find the closest forecast hour.
 
-\- Retry failed weather requests.
+- Retrieve temperature.
 
-\- Return structured weather information.
+- Retrieve wind speed.
+
+- Retrieve rainfall.
+
+- Retrieve snowfall.
+
+- Retrieve weather condition codes.
+
+- Handle API failures through retry logic.
+
+
+
+Weather response fields include:
+
+
+
+- `temperature_c`
+
+- `wind_mph`
+
+- `rain_inches_per_hour`
+
+- `snow_inches_per_hour`
+
+- `weather_code`
+
+- `forecast_time`
+
+
+
+If weather retrieval fails at an individual checkpoint, the route analysis can continue with the available error information.
 
 
 
@@ -266,17 +374,17 @@ Important files:
 
 
 
-\- services.py
+- `services.py`
 
-\- tests.py
-
-
-
-\## 5.4 Risk Engine Module
+- `tests.py`
 
 
 
-\*\*Folder:\*\* `risk\_engine/`
+## 5.4 Risk Engine Module
+
+
+
+**Folder:** `risk_engine/`
 
 
 
@@ -284,15 +392,17 @@ Responsibilities:
 
 
 
-\- Analyze weather conditions.
+- Analyze weather conditions.
 
-\- Calculate checkpoint risk.
+- Calculate checkpoint risk.
 
-\- Consider truck load weight.
+- Consider truck load weight.
 
-\- Evaluate route safety.
+- Evaluate route safety.
 
-\- Support route recommendation.
+- Compare route risk information.
+
+- Support route recommendation.
 
 
 
@@ -300,31 +410,31 @@ Important files:
 
 
 
-\- services.py
+- `services.py`
 
-\- recommendation.py
+- `recommendation.py`
 
-\- tests.py
-
-
-
-\# 6. API DOCUMENTATION
+- `tests.py`
 
 
 
-\## 6.1 Route Analysis API
+# 6. ROUTE ANALYSIS API
 
 
 
-\*\*Endpoint:\*\* `/api/routes/`
+## 6.1 API Details
 
 
 
-\*\*HTTP Method:\*\* POST
+**Endpoint:** `/api/routes/`
 
 
 
-\*\*Local Development URL:\*\*
+**HTTP Method:** POST
+
+
+
+**Local Development URL:**
 
 
 
@@ -332,15 +442,27 @@ Important files:
 
 
 
-\*\*Request Format:\*\* JSON
+**Same-Wi-Fi Frontend Integration URL:**
 
 
 
-\*\*Response Format:\*\* JSON
+`http://10.12.66.76:8000/api/routes/`
 
 
 
-\## 6.2 Request Parameters
+The same-Wi-Fi URL uses the backend laptop's current IPv4 address. It may need updating if the laptop receives a different IP address.
+
+
+
+**Request Format:** JSON
+
+
+
+**Response Format:** JSON
+
+
+
+## 6.2 Request Parameters
 
 
 
@@ -352,15 +474,19 @@ Important files:
 
 | destination | String | Destination location |
 
-| departure\_time | String | Journey departure date and time |
+| departure_time | String | Journey departure date and time |
 
-| load\_weight\_lb | Number | Truck load weight in pounds |
+| load_weight_lb | Number | Truck load weight in pounds |
 
-| interval\_miles | Number | Checkpoint generation interval |
+| interval_miles | Number | Checkpoint generation interval in miles |
 
 
 
-\## 6.3 Sample API Request
+The frontend accepts truck load weight in tonnes and converts it into pounds before sending the request.
+
+
+
+## 6.3 Sample API Request
 
 
 
@@ -368,15 +494,15 @@ Important files:
 
 {
 
-&#x20; "origin": "Coimbatore",
+     "origin": "Coimbatore",
 
-&#x20; "destination": "Chennai",
+     "destination": "Chennai",
 
-&#x20; "departure\_time": "2026-12-18T13:00:00+05:30",
+     "departure_time": "2026-12-24T14:05:00+05:30",
 
-&#x20; "load\_weight\_lb": 25000,
+     "load_weight_lb": 17637,
 
-&#x20; "interval\_miles": 25
+     "interval_miles": 25
 
 }
 
@@ -384,7 +510,7 @@ Important files:
 
 
 
-\## 6.4 API Processing
+## 6.4 API Processing
 
 
 
@@ -392,35 +518,41 @@ When a request is received:
 
 
 
-1\. The backend validates the input data.
+1. The backend receives and validates the journey details.
 
-2\. The routing service retrieves alternative routes.
+2. Nominatim converts location names into coordinates.
 
-3\. Route geometry is extracted.
+3. OSRM retrieves alternative driving routes.
 
-4\. Checkpoints are generated based on the selected interval.
+4. Route geometry is extracted.
 
-5\. Estimated arrival times are calculated.
+5. Checkpoints are generated along each route.
 
-6\. Weather information is retrieved for each checkpoint.
+6. Estimated checkpoint arrival times are calculated.
 
-7\. Weather data is passed to the risk calculation service.
+7. Open-Meteo retrieves weather information.
 
-8\. Risk information is added to the checkpoint.
+8. Weather data is processed for each checkpoint.
 
-9\. Routes are analyzed and compared.
+9. The risk engine calculates checkpoint risk.
 
-10\. The recommendation engine selects a suitable route.
+10. Alternative routes are compared.
 
-11\. The backend returns the results in JSON format.
+11. The recommendation engine selects a suitable route.
 
-
-
-\# 7. ROUTE GENERATION
+12. The backend returns the results in JSON format.
 
 
 
-The system uses the OSRM Routing API to generate alternative routes.
+# 7. ROUTE GENERATION
+
+
+
+The system uses the OSRM Routing API to generate alternative driving routes.
+
+
+
+The routing service requests alternative routes with full route geometry.
 
 
 
@@ -428,19 +560,19 @@ Each route contains:
 
 
 
-\- Route ID
+- Route ID.
 
-\- Distance in kilometres
+- Distance in kilometres.
 
-\- Estimated travel duration
+- Estimated travel duration in minutes.
 
-\- Route geometry
+- Route geometry.
 
-\- Checkpoint information
+- Checkpoint information.
 
 
 
-\*\*Example tested route:\*\*
+**Example tested journey:**
 
 
 
@@ -450,19 +582,21 @@ Destination: Chennai
 
 
 
-Route 1 distance: 505.5 km
+| Route | Distance | Duration |
+
+|---|---:|---:|
+
+| Route 1 | 505.5 km | 385.74 minutes |
+
+| Route 2 | 544.4 km | Approximately 424 minutes |
 
 
 
-Route 1 duration: 385.74 minutes
+Total alternative routes returned in this test: 2.
 
 
 
-Total alternative routes: 2
-
-
-
-\# 8. CHECKPOINT GENERATION
+# 8. CHECKPOINT GENERATION
 
 
 
@@ -470,35 +604,37 @@ Checkpoints are geographical locations generated along a route.
 
 
 
-Each checkpoint contains information such as:
+Each checkpoint includes information such as:
 
 
 
-\- Checkpoint ID
+- Checkpoint ID.
 
-\- Latitude
+- Latitude.
 
-\- Longitude
+- Longitude.
 
-\- Distance along the route
+- Distance along the route.
 
-\- Estimated arrival time
+- Estimated arrival time.
 
-\- Weather information
+- Weather information.
 
-\- Risk information
+- Weather error information, when applicable.
 
-
-
-Checkpoints allow the backend to analyze weather conditions at different locations instead of considering only the starting and ending locations.
+- Risk information.
 
 
 
-\# 9. WEATHER INTEGRATION
+The checkpoint generation process allows the backend to analyze weather conditions at different locations along the journey rather than considering only the starting and ending locations.
 
 
 
-The system integrates Open-Meteo to retrieve weather forecast information.
+# 9. WEATHER INTEGRATION
+
+
+
+The system integrates Open-Meteo to retrieve hourly weather forecast information.
 
 
 
@@ -506,27 +642,59 @@ The backend uses:
 
 
 
-\- Latitude
+- Latitude.
 
-\- Longitude
+- Longitude.
 
-\- Estimated arrival time
-
-
-
-Weather information is collected for individual checkpoints.
+- Estimated arrival time.
 
 
 
-The weather service also includes error handling and retry logic to manage temporary API failures.
+The weather service retrieves:
 
 
 
-If weather retrieval fails for a checkpoint, the analysis continues with the available error information rather than stopping the entire route analysis.
+| Weather Parameter | Backend Field | Unit |
+
+|---|---|---|
+
+| Temperature | `temperature_c` | Celsius |
+
+| Wind Speed | `wind_mph` | Miles/hour |
+
+| Rainfall | `rain_inches_per_hour` | Inches/hour |
+
+| Snowfall | `snow_inches_per_hour` | Inches/hour |
+
+| Weather Condition | `weather_code` | Weather code |
 
 
 
-\# 10. RISK CALCULATION ENGINE
+The service requests:
+
+
+
+- `temperature_2m`
+
+- `wind_speed_10m`
+
+- `rain`
+
+- `snowfall`
+
+- `weather_code`
+
+
+
+The backend identifies the closest available forecast hour for the estimated checkpoint arrival time.
+
+
+
+The weather service also includes retry handling for temporary API failures.
+
+
+
+# 10. RISK CALCULATION ENGINE
 
 
 
@@ -546,7 +714,11 @@ The calculated risk information is used during route comparison and recommendati
 
 
 
-\# 11. ROUTE RECOMMENDATION
+The frontend displays risk information associated with the analyzed routes.
+
+
+
+# 11. ROUTE RECOMMENDATION
 
 
 
@@ -558,15 +730,19 @@ The backend returns a recommended route ID when a suitable route is available.
 
 
 
-This helps users identify a safer suitable route rather than choosing only based on distance.
+The frontend identifies the recommended route and highlights it in the route results.
 
 
 
-\# 12. ROUTE GEOMETRY AND MAP INTEGRATION
+This helps users compare routes based on safety information, distance, and travel duration rather than choosing only the shortest route.
 
 
 
-The backend returns route geometry in coordinate format.
+# 12. ROUTE GEOMETRY AND MAP INTEGRATION
+
+
+
+The backend returns route geometry in GeoJSON coordinate format.
 
 
 
@@ -578,19 +754,19 @@ Example:
 
 {
 
-&#x20; "geometry": {
+     "geometry": {
 
-&#x20;   "coordinates": \[
+       "coordinates": [
 
-&#x20;     \[76.962802, 11.001675],
+         [76.962802, 11.001675],
 
-&#x20;     \[76.962869, 11.001639],
+         [76.962869, 11.001639],
 
-&#x20;     \[76.962921, 11.001582]
+         [76.962921, 11.001582]
 
-&#x20;   ]
+       ]
 
-&#x20; }
+     }
 
 }
 
@@ -602,27 +778,39 @@ The coordinates are provided in longitude, latitude order.
 
 
 
-The frontend can use these coordinates to:
+The React frontend converts them into the latitude-longitude format required by Leaflet.
 
 
 
-\- Draw route lines on an interactive map.
-
-\- Display alternative routes.
-
-\- Highlight the recommended route.
-
-\- Show checkpoint markers.
-
-\- Display route information.
+The frontend uses route geometry to:
 
 
 
-\# 13. API RESPONSE STRUCTURE
+- Draw alternative route lines.
+
+- Highlight the recommended route.
+
+- Display the journey on an interactive map.
+
+- Fit the map view to the route geometry.
 
 
 
-The successful API response contains:
+Map legend:
+
+
+
+- Green line – Recommended route.
+
+- Blue line – Alternative route.
+
+
+
+# 13. API RESPONSE STRUCTURE
+
+
+
+The successful API response includes:
 
 
 
@@ -636,27 +824,47 @@ The successful API response contains:
 
 | destination | Journey destination |
 
-| departure\_time | Departure date and time |
+| departure_time | Departure date and time |
 
-| load\_weight\_lb | Truck load weight |
+| load_weight_lb | Truck load weight |
 
-| route\_count | Number of available routes |
+| route_count | Number of available routes |
 
-| recommended\_route\_id | Recommended route identifier |
+| recommended_route_id | Recommended route identifier |
 
 | routes | List of analyzed routes |
 
 
 
-Each route provides distance, duration, geometry, checkpoint count, and checkpoint details.
+Each route provides:
 
 
 
-\# 14. ERROR HANDLING AND VALIDATION
+- Route ID.
+
+- Distance.
+
+- Duration.
+
+- Geometry.
+
+- Checkpoint count.
+
+- Checkpoint details.
+
+- Weather information.
+
+- Risk information.
+
+- Route risk summary, when available.
 
 
 
-The backend handles common request and external service errors.
+# 14. ERROR HANDLING AND VALIDATION
+
+
+
+The backend handles common input and external service errors.
 
 
 
@@ -664,29 +872,41 @@ Examples:
 
 
 
-\- Invalid JSON request.
+- Invalid JSON request.
 
-\- Missing origin or destination.
+- Missing origin or destination.
 
-\- Invalid load weight.
+- Invalid load weight.
 
-\- Invalid checkpoint interval.
+- Invalid checkpoint interval.
 
-\- Routing service failure.
+- Location not found.
 
-\- Weather API failure.
+- Geocoding service timeout.
 
-\- Empty weather forecast.
+- Routing service failure.
 
-\- Network connection issues.
+- Weather API failure.
+
+- Empty weather forecast.
+
+- Network connection issues.
 
 
 
-Weather service failures are handled at checkpoint level so that other checkpoints and routes can continue to be analyzed.
+The location service includes retry and caching functionality.
 
 
 
-\# 15. TESTING AND VALIDATION
+The weather service retries temporary API failures.
+
+
+
+Weather failures at individual checkpoints are handled separately so that other checkpoint and route analysis can continue where possible.
+
+
+
+# 15. TESTING AND VALIDATION
 
 
 
@@ -694,27 +914,63 @@ Backend testing was performed using Django automated tests and Postman.
 
 
 
-\### Automated Testing Results
+## 15.1 Automated Testing Results
 
 
 
-\*\*Total test cases:\*\* 9
+**Total test cases:** 10
 
 
 
-\*\*Passed:\*\* 9
+**Passed:** 10
 
 
 
-\*\*Failed:\*\* 0
+**Failed:** 0
 
 
 
-\*\*Result:\*\* All 9 automated tests passed successfully.
+**Result:** All 10 automated tests passed successfully.
 
 
 
-\### Testing Modules
+Command:
+
+
+
+```powershell
+
+python manage.py test
+
+```
+
+
+
+Latest verified result:
+
+
+
+```text
+
+Found 10 test(s).
+
+System check identified no issues (0 silenced).
+
+..........
+
+----------------------------------------------------------------------
+
+Ran 10 tests in 0.025s
+
+
+
+OK
+
+```
+
+
+
+## 15.2 Testing Modules
 
 
 
@@ -722,19 +978,19 @@ Backend testing was performed using Django automated tests and Postman.
 
 |---|---|
 
-| Routing | Route analysis and checkpoint functionality |
+| Routing | Route generation and checkpoint functionality |
 
-| Weather | Weather retrieval, retry and error handling |
+| Weather | Weather retrieval, temperature, retries and error handling |
 
 | Risk Engine | Risk calculation and route recommendation |
 
 
 
-\### API Testing
+## 15.3 API Testing
 
 
 
-The route analysis API was tested using Postman.
+The route analysis API was tested using Postman and the React frontend.
 
 
 
@@ -742,31 +998,37 @@ Test locations:
 
 
 
-\- Origin: Coimbatore
+- Origin: Coimbatore
 
-\- Destination: Chennai
-
-
-
-Observed result:
+- Destination: Chennai
 
 
 
-\- API request successful.
-
-\- Two alternative routes generated.
-
-\- Route geometry returned.
-
-\- Recommended route identified.
+Observed results:
 
 
 
-\# 16. FRONTEND INTEGRATION
+- API request successful.
+
+- Two alternative routes generated.
+
+- Route geometry returned.
+
+- Checkpoint weather information retrieved.
+
+- Recommended route identified.
+
+- Temperature successfully returned.
+
+- Risk information displayed.
 
 
 
-The frontend application can communicate with the Django backend through the route analysis endpoint.
+# 16. FRONTEND INTEGRATION
+
+
+
+The React frontend communicates with the Django backend through the route analysis endpoint.
 
 
 
@@ -774,37 +1036,105 @@ Frontend responsibilities include:
 
 
 
-1\. Collecting origin and destination.
+1. Collecting origin and destination.
 
-2\. Collecting departure time and truck load weight.
+2. Collecting departure time.
 
-3\. Sending a POST request to the backend.
+3. Collecting truck load weight.
 
-4\. Displaying alternative routes.
+4. Converting tonnes into pounds.
 
-5\. Displaying route geometry on a map.
+5. Sending a POST request to the backend.
 
-6\. Displaying checkpoint weather information.
+6. Displaying alternative routes.
 
-7\. Displaying checkpoint risk information.
+7. Displaying route distance and duration.
 
-8\. Highlighting the recommended route.
+8. Displaying route geometry on a Leaflet map.
 
+9. Displaying checkpoint weather information.
 
+10. Displaying route risk information.
 
-\*\*API URL for local integration:\*\*
-
-
-
-`http://127.0.0.1:8000/api/routes/`
+11. Highlighting the recommended route.
 
 
 
-The frontend and backend must be configured to communicate through the correct development URLs and CORS settings where required.
+## 16.1 Frontend and Backend URLs
 
 
 
-\# 17. BACKEND PROJECT STRUCTURE
+React development server:
+
+
+
+`http://localhost:5173`
+
+
+
+Backend local URL:
+
+
+
+`http://127.0.0.1:8000`
+
+
+
+Backend same-Wi-Fi URL used during integration:
+
+
+
+`http://10.12.66.76:8000`
+
+
+
+The Django CORS configuration allows:
+
+
+
+- `http://localhost:5173`
+
+- `http://127.0.0.1:5173`
+
+
+
+The backend server must be accessible from the frontend developer's laptop for same-Wi-Fi integration.
+
+
+
+## 16.2 Frontend Integration Results
+
+
+
+The React dashboard successfully displays:
+
+
+
+- Journey details.
+
+- Alternative route options.
+
+- Recommended route.
+
+- Distance and duration.
+
+- Weather condition.
+
+- Temperature.
+
+- Rainfall.
+
+- Wind speed.
+
+- Weather risk information.
+
+
+
+The map component receives route geometry and displays the recommended and alternative route lines.
+
+
+
+# 17. BACKEND PROJECT STRUCTURE
 
 
 
@@ -854,7 +1184,7 @@ Weather-Aware-Truck-Routing/
 
 |   |
 
-|   |-- risk\_engine/
+|   |-- risk_engine/
 
 |   |   |-- services.py
 
@@ -866,7 +1196,11 @@ Weather-Aware-Truck-Routing/
 
 |   |-- manage.py
 
-|   |-- API\_DOCUMENTATION.md
+|   |-- API_DOCUMENTATION.md
+
+|
+
+|-- venv/
 
 |
 
@@ -876,11 +1210,23 @@ Weather-Aware-Truck-Routing/
 
 
 
-\# 18. HOW TO RUN THE BACKEND
+# 18. HOW TO RUN THE BACKEND
 
 
 
-\### Step 1: Open the backend directory
+## Step 1: Open the project directory
+
+
+
+```powershell
+
+cd C:\\Users\\sainu\\Desktop\\Weather-Aware-Truck-Routing
+
+```
+
+
+
+## Step 2: Open the backend directory
 
 
 
@@ -892,7 +1238,7 @@ cd backend
 
 
 
-\### Step 2: Activate virtual environment
+## Step 3: Activate the virtual environment
 
 
 
@@ -904,7 +1250,15 @@ cd backend
 
 
 
-\### Step 3: Start Django server
+The terminal should display the `(venv)` prefix.
+
+
+
+## Step 4: Start the Django backend
+
+
+
+For local development:
 
 
 
@@ -916,11 +1270,23 @@ python manage.py runserver
 
 
 
-\### Step 4: Test the API
+For same-Wi-Fi access from another laptop:
 
 
 
-Open Postman and send a POST request to:
+```powershell
+
+python manage.py runserver 0.0.0.0:8000
+
+```
+
+
+
+## Step 5: Test the API
+
+
+
+Use Postman and send a POST request to:
 
 
 
@@ -928,11 +1294,11 @@ Open Postman and send a POST request to:
 
 
 
-Use the sample JSON request provided in Section 6.3.
+For another laptop on the same Wi-Fi, use the backend laptop's current IPv4 address.
 
 
 
-\### Step 5: Run automated tests
+## Step 6: Run automated tests
 
 
 
@@ -944,7 +1310,7 @@ python manage.py test
 
 
 
-\# 19. CURRENT DEVELOPMENT STATUS
+# 19. CURRENT DEVELOPMENT STATUS
 
 
 
@@ -954,33 +1320,37 @@ python manage.py test
 
 | Django configuration | Completed |
 
-| Route generation | Completed |
+| Location lookup | Implemented |
+
+| Alternative route generation | Completed |
 
 | Checkpoint generation | Completed |
 
 | Weather integration | Completed |
 
+| Temperature integration | Completed |
+
 | Risk calculation | Implemented |
 
 | Route recommendation | Implemented |
 
-| Route geometry | Implemented |
+| Route geometry | Integrated |
 
 | API testing | Successful |
 
-| Automated tests | 9 passed |
+| Automated tests | 10 passed |
 
-| API documentation | Prepared |
+| React frontend integration | Working |
 
-| GitHub upload | In progress |
+| Weather dashboard | Working |
 
-| Frontend integration | Pending |
+| GitHub upload | Completed |
 
-| Final system testing | Pending |
+| API documentation | Updated |
 
 
 
-\# 20. FUTURE ENHANCEMENTS
+# 20. FUTURE ENHANCEMENTS
 
 
 
@@ -988,51 +1358,68 @@ Possible future improvements include:
 
 
 
-\- Real-time traffic integration.
+- Real-time traffic integration.
 
-\- More detailed weather risk analysis.
+- More detailed weather risk analysis.
 
-\- Improved route safety scoring.
+- Improved route safety scoring.
 
-\- Live truck location tracking.
+- Live truck location tracking.
 
-\- Historical weather analysis.
+- Historical weather analysis.
 
-\- Database storage for route history.
+- Database storage for route history.
 
-\- Driver alerts and notifications.
+- Driver alerts and notifications.
 
-\- Performance optimization for large routes.
+- Production server deployment.
 
+- Improved API performance.
 
-
-\# 21. CONCLUSION
-
-
-
-The Weather-Aware Truck Routing System backend provides the core functionality required for weather-based route analysis.
+- More comprehensive integration and end-to-end tests.
 
 
 
-It integrates OSRM for route generation and Open-Meteo for weather information. The checkpoint generation, risk calculation, and route recommendation modules help evaluate alternative routes.
+# 21. CONCLUSION
 
 
 
-The backend API has been tested successfully, and all nine automated tests passed.
+The Weather-Aware Truck Routing System backend provides the core functionality required for weather-based truck route analysis.
 
 
 
-The completed backend is ready for the next stage of frontend integration and full-system testing.
+It integrates Nominatim for location lookup, OSRM for alternative route generation, and Open-Meteo for weather information.
 
 
 
-\---
+The checkpoint generation, weather retrieval, risk calculation, and route recommendation modules help evaluate alternative transportation routes.
 
 
 
-\*\*Document:\*\* Backend API Documentation  
+The Django REST API has been tested successfully. The React frontend is integrated with the backend and displays route information, weather details, risk levels, and recommendations.
 
-\*\*Project:\*\* Weather-Aware Truck Routing System  
 
-\*\*Module:\*\* Person 2 – Backend Development
+
+All 10 automated backend tests passed successfully.
+
+
+
+The backend implementation and frontend integration are completed for the current development stage.
+
+
+
+---
+
+
+
+**Document:** Backend API Documentation  
+
+**Project:** Weather-Aware Truck Routing System  
+
+**Module:** Person 2 – Backend Development  
+
+**Automated Tests:** 10 Passed / 0 Failed  
+
+**GitHub Repository:** https://github.com/Sainavikannan/Weather-Aware-Truck-Routing
+
 
