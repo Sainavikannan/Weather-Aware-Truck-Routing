@@ -90,45 +90,43 @@ The platform analyzes the available routes and recommends a suitable route based
 
 ## 🏗️ System Architecture
 
-The application follows a frontend-backend architecture.
+flowchart TB
+    U(["USER"])
 
-```text
-              USER
-                |
-                v
-       REACT FRONTEND
-          (Vite)
-                |
-                v
-          API REQUEST
-                |
-                v
-        DJANGO BACKEND
-                |
-       +--------+--------+
-       |        |        |
-       v        v        v
-    ROUTING  WEATHER   RISK ENGINE
-    MODULE   MODULE     MODULE
-       |        |        |
-       v        v        v
-      OSRM   OPEN-METEO  RISK
-       |        |      ANALYSIS
-       +--------+--------+
-                |
-                v
-       ROUTE COMPARISON
-                |
-                v
-      RECOMMENDED ROUTE
-                |
-                v
-       REACT DASHBOARD
-                |
-                v
-          USER RESULTS
-```
+    subgraph FRONTEND["FRONTEND - React + Vite"]
+        UI["React Dashboard"]
+        RP["Route Planning"]
+        WM["Weather Monitoring"]
+        RV["Route Visualization"]
+    end
 
+    subgraph BACKEND["BACKEND - Python + Django"]
+        API["Django API"]
+        RM["Routing Module"]
+        CP["Checkpoint Generator"]
+        WS["Weather Service"]
+        RE["Risk Assessment Engine"]
+        RA["Route Analysis & Recommendation"]
+    end
+
+    OSRM[("OSRM Routing Service")]
+    METEO[("Open-Meteo Weather API")]
+
+    U --> UI
+    UI --> RP
+    UI --> WM
+    RP --> API
+    WM --> API
+    API --> RM
+    RM <--> OSRM
+    RM --> CP
+    CP --> WS
+    WS <--> METEO
+    WS --> RE
+    RE --> RA
+    RA --> API
+    API --> RV
+    RV --> UI
 ## 📁 Project Structure
 
 ```text
