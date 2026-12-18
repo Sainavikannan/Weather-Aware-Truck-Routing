@@ -51,6 +51,22 @@ The platform analyzes the available routes and recommends a suitable route based
 - Calculate risk levels using backend analysis.
 - Identify potentially risky route sections.
 - Present risk information for better decision-making.
+- 
+#### Weather Risk Classification
+
+The system classifies weather risks using the following thresholds:
+
+| Risk Level | Wind Speed (mph) |
+|---|---:|
+| Low | Below 25 |
+| Moderate | 25–34 |
+| High | 35–44 |
+| Severe | 45–54 |
+| No Travel | 55 and above |
+
+Rainfall and snowfall thresholds are also considered during risk evaluation.
+
+Truck load weight is included in the risk assessment to identify additional transportation safety concerns
 
 ### 4. 🚦 Smart Route Recommendation
 
@@ -73,6 +89,15 @@ The platform analyzes the available routes and recommends a suitable route based
 - Dedicated settings interface.
 - Backend API integration.
 - Centralized application configuration.
+
+### 7. ⏱️ 48-Hour Weather Forecast
+
+- Forecast weather conditions for up to 48 hours.
+- Interactive forecast timeline with 0–48 hour selection.
+- Update forecast information dynamically.
+- Display forecast data at multiple route checkpoints.
+- Monitor forecast temperature, rainfall, and wind speed.
+- Calculate weather-related risk levels for forecast checkpoints.
 
 ## 🛠️ Technology Stack
 
@@ -330,6 +355,22 @@ python manage.py test
 
 These services provide external data used by the routing and weather modules.
 
+## 🌐 Live Deployment
+
+**Frontend Application:**
+
+https://weather-truck-routing-frontend-qgw9.onrender.com
+
+**Backend API:**
+
+https://weather-truck-routing-api-sainu.onrender.com
+
+## 🎥 Project Demonstration
+
+**Loom Video Demo:**
+
+https://www.loom.com/share/4982fd37d171410fb8e9afcde40b897c
+
 ## 💡 Real-World Applications
 
 - Logistics and transportation companies.
@@ -373,17 +414,18 @@ This project is developed collaboratively with separate frontend and backend res
 
 ## 📌 Project Information
 
-| Detail       | Information                        |
-| ------------ | ---------------------------------- |
+| Detail | Information |
+|---|---|
 | Project Name | Weather-Aware Truck Routing System |
-| Domain       | Transportation and Logistics       |
-| Project Type | Full-Stack Web Application         |
-| Frontend     | React.js                           |
-| Backend      | Python Django                      |
-| Routing      | OSRM                               |
-| Weather      | Open-Meteo                         |
-| Repository   | GitHub                             |
-
+| Domain | Transportation and Logistics |
+| Project Type | Full-Stack Web Application |
+| Frontend | React.js |
+| Backend | Python Django |
+| Routing | OSRM |
+| Weather | Open-Meteo |
+| Deployment | Render |
+| Repository | GitHub |
+| Demo | Loom |
 
 ## 📸 Project Screenshots
 
