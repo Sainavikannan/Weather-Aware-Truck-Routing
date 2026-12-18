@@ -33,3 +33,5 @@ function RiskBadge({ level }) {
 }
 
 export default RiskBadge;
+
+

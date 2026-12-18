@@ -23,7 +23,7 @@ import WeatherCard from "../components/WeatherCard";
 
 import "./Dashboard.css";
 
-const API_URL = "https://weather-truck-routing-backend.onrender.com/api/routes/";
+const API_URL = "https://weather-truck-routing-api-sainu.onrender.com/api/routes/";
 
 const RISK_ORDER = {
   Low: 0,
@@ -540,4 +540,5 @@ function Dashboard() {
 }
 
 export default Dashboard;
+
 

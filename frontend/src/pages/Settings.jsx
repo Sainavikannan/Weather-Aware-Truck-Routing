@@ -18,7 +18,7 @@ import Header from "../components/Header";
 import Sidebar from "../components/Sidebar";
 import "./Settings.css";
 
-const API_URL = "https://weather-truck-routing-backend.onrender.com/api/settings/";
+const API_URL = "https://weather-truck-routing-api-sainu.onrender.com/api/settings/";
 
 const defaultSettings = {
   name: "Admin",
@@ -449,4 +449,5 @@ function Settings() {
 }
 
 export default Settings;
+
 
